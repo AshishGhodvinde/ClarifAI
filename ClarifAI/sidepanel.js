@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     document.getElementById('simplifyBtn').addEventListener('click', simplifyText);
     document.getElementById('bulletsBtn').addEventListener('click', bulletText);
     document.getElementById('saveNotesBtn').addEventListener('click', saveNotes);
+    document.getElementById('downloadNotesBtn').addEventListener('click', downloadNotes);
 });
 
 async function summarizeText(params) {
@@ -134,7 +135,26 @@ async function saveNotes(params) {
     });
 }
 
+function downloadNotes() {
+    const notes = document.getElementById('notes').value.trim();
+    if (!notes) {
+        alert('No notes to download!');
+        return;
+    }
+
+    const blob = new Blob([notes], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "ClarifAI_Notes.txt";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
 
 function showResult(content) {
     document.getElementById('results').innerHTML = `<div class="result-item"><div class="result-content">${content}</div></div>`
 }
+
+
